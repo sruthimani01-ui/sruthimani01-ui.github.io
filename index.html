@@ -263,6 +263,25 @@ table.data td.flag { color: #C2410C; font-weight: 700; }
 .method strong { display: block; font-size: .95rem; margin-bottom: .2rem; }
 .method p { margin: 0 !important; font-size: .9rem; color: var(--muted); line-height: 1.45; }
 @media (max-width: 560px) { .methods { grid-template-columns: 1fr; } }
+/* design recommendations: a dark panel so they stand apart from the findings */
+.recs { background: var(--accent); color: #fff; border-radius: 16px; padding: 1.5rem 1.5rem 1.6rem; margin: 2.25rem 0 2rem; }
+.recs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: .35rem; }
+.recs h4 { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.75rem; line-height: 1.1; margin: 0; }
+.recs-count { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+.dlg-body .recs p.recs-intro { margin: 0 0 1.1rem; font-size: .95rem; opacity: .9; }
+.rec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.rec { background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.22); border-radius: 12px; padding: .95rem 1rem 1rem; display: flex; flex-direction: column; }
+.rec.priority { background: #fff; color: var(--ink); border-color: #fff; }
+.rec-tags { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .45rem; }
+.rec-area { font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; opacity: .8; }
+.rec-badge { font-size: .68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; background: var(--accent); color: #fff; border-radius: 999px; padding: .1rem .5rem; }
+.rec strong { display: block; font-size: 1rem; line-height: 1.3; margin-bottom: .3rem; }
+.dlg-body .rec p { margin: 0 0 .7rem; font-size: .9rem; line-height: 1.45; opacity: .92; }
+.rec.priority p { color: var(--muted); opacity: 1; }
+.rec-fixes { margin-top: auto; font-size: .8rem; line-height: 1.4; padding-top: .6rem; border-top: 1px solid rgba(255,255,255,.22); }
+.rec.priority .rec-fixes { border-top-color: var(--line); color: var(--accent); }
+.rec-fixes b { font-weight: 700; }
+@media (max-width: 560px) { .rec-grid { grid-template-columns: 1fr; } .recs { padding: 1.25rem 1.1rem; } }
 .bizcase { border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; margin-bottom: 2rem; }
 .bars-title { font-size: .85rem; color: var(--muted); margin: 0 0 .75rem !important; }
 .bars { display: grid; gap: .7rem; margin-bottom: 1.25rem; }
@@ -578,45 +597,48 @@ const CONTENT = {
       role: "Human factors master's student, team project with Nancy Yang and Parisa Aratsu",
       facts: [
         { label: "Course", value: "ENP 110, Tufts University" },
-        { label: "Brief", value: "Simulated client: a hospital new product development team" },
-        { label: "Device", value: "iHealth Gluco+ glucometer, test strips, and companion app" },
-        { label: "Team", value: "Nancy Yang, Parisa Aratsu, and me" }
+        { label: "Team", value: "Nancy Yang, Parisa Aratsu, and me" },
+        { label: "Device", value: "iHealth Gluco+ meter, strips, and app" }
       ],
       emoji: "🩸",
       skills: ["Usability testing", "Human factors"],
       image: "images/glucometer-cover.jpg",
-      blurb: "A formative usability study of a glucometer, test strips, and app, where every participant contaminated the test strip.",
-      details: "Working from a simulated client brief, our team tested whether new users could take a blood glucose reading and review it in the companion app without use errors. We ran moderated sessions with 4 adults, one from each age group (18 to 29, 30 to 39, 40 to 49, and 50+), using two use scenarios: a routine reading after breakfast and a rushed reading while feeling dizzy at work. Orange juice stood in for blood. A knowledge task asked how participants would carry the kit. We recorded every session, reviewed the videos, compared notes, and grouped the use errors and close calls into five categories: test strips, instructions, app, device, and portability.",
+      blurb: "A usability study of a glucometer and its app, where every participant contaminated the test strip.",
+      details: "Can new users take a blood glucose reading and find it in the app without use errors? Four adults, one per age group, completed a routine reading, a rushed reading, and a storage question, with orange juice standing in for blood.",
       process: [
-        { stage: "Test plan", text: "Wrote the use scenarios, tasks, and knowledge task, and built each session around informed consent, a background questionnaire, the scenarios, and a final interview." },
-        { stage: "Use scenarios", text: "Scenario 1: take a first reading with the new meter, then find it in the app and identify its meal period. Scenario 2: take a reading quickly while anxious in a public place." },
-        { stage: "Knowledge task", text: "Asked how participants would store and carry the device for several readings a day away from home." },
-        { stage: "Analysis", text: "Reviewed the recordings, logged each use error and close call with its frequency, and grouped recurring patterns into five categories." },
-        { stage: "Recommendations", text: "Turned the findings and participant feedback into design changes for the strips, instructions, app, meter, and pouch." }
+        { stage: "Plan", text: "Wrote two use scenarios and a knowledge task." },
+        { stage: "Test", text: "Ran and recorded moderated sessions with 4 participants." },
+        { stage: "Analyze", text: "Logged use errors and close calls, then grouped them into themes." }
       ],
       riskTable: {
-        title: "Use errors and close calls",
-        columns: ["Task", "Finding", "Type", "Frequency"],
+        title: "What went wrong",
+        columns: ["Finding", "Type", "Participants"],
         rows: [
-          ["Remove and insert test strip", "Touched the sampling end of the strip, contaminating it", "Use error", "4 of 4"],
-          ["Remove strip from jar", "Took out several strips at once, since static makes them stick together", "Close call", "3 of 4"],
-          ["Sync offline reading in app", "Couldn't find the sync button, expecting data to appear automatically", "Close call", "3 of 4"],
-          ["Expose strip to sample", "Pulled away before the 5-second countdown ended, without noticing the timer", "Close call", "2 of 4"],
-          ["Insert strip, then apply sample", "Applied the sample first, then inserted the strip", "Use error", "1 of 4"],
-          ["Eject test strip", "Ejected the strip too early, or left it in the device", "Use error", "1 of 4 each"],
-          ["Check battery life", "Pressed the charging-port icon, thinking it showed battery level", "Close call", "1 of 4"]
+          ["Touched the sampling end of the strip", "Use error", "4 of 4"],
+          ["Took out several strips at once", "Close call", "3 of 4"],
+          ["Couldn't find the app's sync button", "Close call", "3 of 4"],
+          ["Pulled the strip away before the countdown ended", "Close call", "2 of 4"]
         ]
       },
+      highlightsTitle: "Key findings",
       highlights: [
-        "Every participant touched the sampling end of the strip, the most serious finding of the study",
-        "3 of 4 couldn't find the app's sync button; the fourth only avoided it because the app synced on its own",
-        "Participants liked the arrow on the strip, the meter powering on when a strip goes in, the pictures in the quick start guide, and the discreet size",
-        "Recommended a one-at-a-time strip dispenser, a peel-off cover on the sampling end, automatic sync, a clear 'keep still' cue during the countdown, and a pouch with spots for strips and lancets"
+        "Test strip handling caused the most errors",
+        "Users expected readings to sync on their own",
+        "Participants liked the strip's arrow, auto power-on, and the small size"
       ],
-      tools: ["Test planning", "Use scenarios", "Moderated usability testing", "Knowledge task", "Video analysis", "Interviews"],
+      recommendations: {
+        title: "Design recommendations",
+        items: [
+          { area: "Test strips", priority: true, title: "Peel-off cover on the sampling end", text: "Shows the end must stay clean, and keeps it clean.", fixes: "4 of 4 touched it" },
+          { area: "Test strips", priority: true, title: "One-at-a-time dispenser", text: "Releases a single strip so the rest stay untouched.", fixes: "3 of 4 took several" },
+          { area: "App", title: "Sync automatically", text: "Upload offline readings as soon as the app opens.", fixes: "3 of 4 missed the sync button" },
+          { area: "Device", title: "'Keep still' cue on screen", text: "Tell users to hold the strip in the sample until the timer ends.", fixes: "2 of 4 pulled away early" }
+        ]
+      },
+      tools: ["Use scenarios", "Usability testing", "Video analysis", "Interviews"],
       gallery: [
-        { src: "images/glucometer-session.jpg", caption: "A participant handling the meter and test strips during a session, with orange juice standing in for blood", wide: true },
-        { src: "images/glucometer-kit.jpg", caption: "The iHealth Gluco+ kit: meter, lancing device, lancets, test strip jars, and carrying pouch (photo: iHealth)", wide: true }
+        { src: "images/glucometer-session.jpg", caption: "A participant during a session", wide: true },
+        { src: "images/glucometer-kit.jpg", caption: "The kit we tested (photo: iHealth)", wide: true }
       ]
     },
     {
@@ -1044,7 +1066,7 @@ function openProject(p) {
   }
   body.append(el("p", null, p.details));
   if (p.highlights && p.highlights.length) {
-    body.append(el("h4", "dlg-sub", "Key results"));
+    body.append(el("h4", "dlg-sub", p.highlightsTitle || "Key results"));
     const hl = el("ul", "highlights"); p.highlights.forEach(t => hl.append(el("li", null, t))); body.append(hl);
   }
   if (p.tools && p.tools.length) {
@@ -1078,6 +1100,25 @@ function openProject(p) {
       tb.append(tr);
     });
     t.append(tb); wrap.append(t); body.append(wrap);
+  }
+  if (p.recommendations && p.recommendations.items) {
+    const r = p.recommendations;
+    const panel = el("section", "recs");
+    const head = el("div", "recs-head");
+    head.append(el("h4", null, r.title || "Design recommendations"), el("span", "recs-count", r.items.length + " changes"));
+    panel.append(head);
+    if (r.intro) panel.append(el("p", "recs-intro", r.intro));
+    const grid = el("div", "rec-grid");
+    r.items.forEach(it => {
+      const c = el("div", it.priority ? "rec priority" : "rec");
+      const tags = el("div", "rec-tags");
+      tags.append(el("span", "rec-area", it.area));
+      if (it.priority) tags.append(el("span", "rec-badge", "Top priority"));
+      c.append(tags, el("strong", null, it.title), el("p", null, it.text));
+      if (it.fixes) { const f = el("div", "rec-fixes"); f.append(el("b", null, "Addresses: "), document.createTextNode(it.fixes)); c.append(f); }
+      grid.append(c);
+    });
+    panel.append(grid); body.append(panel);
   }
   if (p.diagram && VISUALS[p.diagram]) {
     const v = VISUALS[p.diagram];
@@ -1177,7 +1218,7 @@ function openProject(p) {
     const a = el("a", "link", "See the full project"); a.href = p.link; a.target = "_blank"; a.rel = "noopener"; body.append(a);
   }
   box.append(art, body);
-  $("dlg").classList.toggle("has-gallery", !!((p.gallery && p.gallery.length) || p.tables || p.diagram || p.riskTable || p.businessCase));
+  $("dlg").classList.toggle("has-gallery", !!((p.gallery && p.gallery.length) || p.tables || p.diagram || p.riskTable || p.businessCase || p.recommendations));
   $("dlg").showModal();
 }
 $("dlgClose").addEventListener("click", () => $("dlg").close());
