@@ -571,6 +571,55 @@ const CONTENT = {
       ]
     },
     {
+      title: "Glucometer Usability Study",
+      type: "School",
+      course: "Tufts University, ENP 110",
+      year: "2026",
+      role: "Human factors master's student, team project with Nancy Yang and Parisa Aratsu",
+      facts: [
+        { label: "Course", value: "ENP 110, Tufts University" },
+        { label: "Brief", value: "Simulated client: a hospital new product development team" },
+        { label: "Device", value: "iHealth Gluco+ glucometer, test strips, and companion app" },
+        { label: "Team", value: "Nancy Yang, Parisa Aratsu, and me" }
+      ],
+      emoji: "🩸",
+      skills: ["Usability testing", "Human factors"],
+      image: "images/glucometer-cover.jpg",
+      blurb: "A formative usability study of a glucometer, test strips, and app, where every participant contaminated the test strip.",
+      details: "Working from a simulated client brief, our team tested whether new users could take a blood glucose reading and review it in the companion app without use errors. We ran moderated sessions with 4 adults, one from each age group (18 to 29, 30 to 39, 40 to 49, and 50+), using two use scenarios: a routine reading after breakfast and a rushed reading while feeling dizzy at work. Orange juice stood in for blood. A knowledge task asked how participants would carry the kit. We recorded every session, reviewed the videos, compared notes, and grouped the use errors and close calls into five categories: test strips, instructions, app, device, and portability.",
+      process: [
+        { stage: "Test plan", text: "Wrote the use scenarios, tasks, and knowledge task, and built each session around informed consent, a background questionnaire, the scenarios, and a final interview." },
+        { stage: "Use scenarios", text: "Scenario 1: take a first reading with the new meter, then find it in the app and identify its meal period. Scenario 2: take a reading quickly while anxious in a public place." },
+        { stage: "Knowledge task", text: "Asked how participants would store and carry the device for several readings a day away from home." },
+        { stage: "Analysis", text: "Reviewed the recordings, logged each use error and close call with its frequency, and grouped recurring patterns into five categories." },
+        { stage: "Recommendations", text: "Turned the findings and participant feedback into design changes for the strips, instructions, app, meter, and pouch." }
+      ],
+      riskTable: {
+        title: "Use errors and close calls",
+        columns: ["Task", "Finding", "Type", "Frequency"],
+        rows: [
+          ["Remove and insert test strip", "Touched the sampling end of the strip, contaminating it", "Use error", "4 of 4"],
+          ["Remove strip from jar", "Took out several strips at once, since static makes them stick together", "Close call", "3 of 4"],
+          ["Sync offline reading in app", "Couldn't find the sync button, expecting data to appear automatically", "Close call", "3 of 4"],
+          ["Expose strip to sample", "Pulled away before the 5-second countdown ended, without noticing the timer", "Close call", "2 of 4"],
+          ["Insert strip, then apply sample", "Applied the sample first, then inserted the strip", "Use error", "1 of 4"],
+          ["Eject test strip", "Ejected the strip too early, or left it in the device", "Use error", "1 of 4 each"],
+          ["Check battery life", "Pressed the charging-port icon, thinking it showed battery level", "Close call", "1 of 4"]
+        ]
+      },
+      highlights: [
+        "Every participant touched the sampling end of the strip, the most serious finding of the study",
+        "3 of 4 couldn't find the app's sync button; the fourth only avoided it because the app synced on its own",
+        "Participants liked the arrow on the strip, the meter powering on when a strip goes in, the pictures in the quick start guide, and the discreet size",
+        "Recommended a one-at-a-time strip dispenser, a peel-off cover on the sampling end, automatic sync, a clear 'keep still' cue during the countdown, and a pouch with spots for strips and lancets"
+      ],
+      tools: ["Test planning", "Use scenarios", "Moderated usability testing", "Knowledge task", "Video analysis", "Interviews"],
+      gallery: [
+        { src: "images/glucometer-session.jpg", caption: "A participant handling the meter and test strips during a session, with orange juice standing in for blood", wide: true },
+        { src: "images/glucometer-kit.jpg", caption: "The iHealth Gluco+ kit: meter, lancing device, lancets, test strip jars, and carrying pouch (photo: iHealth)", wide: true }
+      ]
+    },
+    {
       title: "Wearable Cello Holder",
       type: "School",
       course: "Tufts, ENP 0161 Human Factors Product Design",
